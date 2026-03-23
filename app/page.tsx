@@ -52,6 +52,7 @@ export default function Home() {
 
         {/* About blurb */}
         <section
+          id="about"
           className="relative py-40 px-4 overflow-hidden"
           style={{ background: "var(--bg)" }}
         >

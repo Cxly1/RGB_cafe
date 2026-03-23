@@ -2,8 +2,16 @@
 
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
+import { scrollTo } from "@/lib/scroll";
 
 const LINKS = ["MENU", "GAMING", "ABOUT", "BOOK"];
+
+const LINK_TARGETS: Record<string, string> = {
+  MENU: "menu",
+  GAMING: "gaming",
+  ABOUT: "about",
+  BOOK: "gaming",
+};
 
 export default function Navbar() {
   const navRef = useRef<HTMLElement>(null);
@@ -83,6 +91,7 @@ export default function Navbar() {
                 ref={(el) => { if (el) linksRef.current[i] = el; }}
                 className="font-orbitron text-xs tracking-widest relative group cursor-pointer"
                 style={{ color: "var(--text-dim)" }}
+                onClick={() => scrollTo(LINK_TARGETS[link])}
               >
                 <span className="group-hover:text-white transition-colors duration-300">
                   {link}
@@ -148,7 +157,7 @@ export default function Navbar() {
               key={link}
               className="font-orbitron text-3xl font-bold tracking-widest mb-8 relative group"
               style={{ color: "var(--text-dim)" }}
-              onClick={() => setMenuOpen(false)}
+              onClick={() => { setMenuOpen(false); scrollTo(LINK_TARGETS[link]); }}
             >
               <span className="group-hover:text-gradient-rgb transition-colors duration-300">
                 {link}

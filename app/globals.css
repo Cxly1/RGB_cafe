@@ -245,8 +245,13 @@ body {
   font-family: 'Share Tech Mono', monospace;
 }
 
-/* Price slot machine */
-@keyframes slot-spin {
-  0%   { transform: translateY(0); }
-  100% { transform: translateY(-100%); }
+/* Scroll indicator scanline */
+@keyframes scanline {
+  0%   { transform: translateY(-100%); }
+  100% { transform: translateY(400%); }
+}
+
+/* Clip container for text reveal animations */
+.clip-hidden {
+  overflow: hidden;
 }

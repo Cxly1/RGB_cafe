@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
+import { scrollTo } from "@/lib/scroll";
 
 const TAGLINE_WORDS = ["FUEL", "YOUR", "GAME.", "CHARGE", "YOUR", "SOUL."];
 
@@ -202,6 +203,7 @@ export default function Hero() {
               background: "rgba(0,255,255,0.05)",
               color: "var(--neon-cyan)",
             }}
+            onClick={() => scrollTo("menu")}
           >
             <span className="relative z-10">EXPLORE MENU</span>
             <span
@@ -215,6 +217,7 @@ export default function Hero() {
               borderColor: "rgba(255,0,119,0.4)",
               color: "var(--text-dim)",
             }}
+            onClick={() => scrollTo("gaming")}
           >
             <span className="relative z-10 group-hover:text-white transition-colors duration-300">
               BOOK A STATION

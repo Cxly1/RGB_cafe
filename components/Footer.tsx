@@ -1,6 +1,22 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { scrollTo } from "@/lib/scroll";
+
+const LINK_TARGETS: Record<string, string | "top"> = {
+  Home: "top",
+  Menu: "menu",
+  Gaming: "gaming",
+  About: "about",
+  "Book Station": "gaming",
+  Cocktails: "menu",
+  Energy: "menu",
+  Specials: "menu",
+  Custom: "menu",
+  Tournaments: "gaming",
+  Leagues: "gaming",
+  Lounge: "gaming",
+};
 
 const ASCII_LOGO = `
 ██████╗  ██████╗ ██████╗
@@ -14,6 +30,7 @@ const ASCII_LOGO = `
 export default function Footer() {
   return (
     <footer
+      id="footer"
       className="relative overflow-hidden py-20 px-4"
       style={{
         background: "var(--bg)",
@@ -97,6 +114,7 @@ export default function Footer() {
                     <span
                       className="font-mono-cyber text-sm cursor-pointer transition-colors duration-200 hover:text-white"
                       style={{ color: "var(--text-dim)" }}
+                      onClick={() => LINK_TARGETS[link] && scrollTo(LINK_TARGETS[link])}
                     >
                       {link}
                     </span>

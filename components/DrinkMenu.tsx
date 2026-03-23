@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import ScrollReveal from "./ScrollReveal";
 
@@ -103,10 +103,30 @@ function IntensityBar({ value, color }: { value: number; color: string }) {
 
 export default function DrinkMenu() {
   const [selected, setSelected] = useState<number | null>(null);
+  const [orderFeedback, setOrderFeedback] = useState(false);
+  const timerRef = useRef<ReturnType<typeof setTimeout>>();
   const selectedDrink = DRINKS.find((d) => d.id === selected);
+
+  const handleSelect = (id: number) => {
+    clearTimeout(timerRef.current);
+    setOrderFeedback(false);
+    setSelected(id);
+  };
+
+  const handleOrder = () => {
+    setOrderFeedback(true);
+    clearTimeout(timerRef.current);
+    timerRef.current = setTimeout(() => {
+      setOrderFeedback(false);
+      setSelected(null);
+    }, 1500);
+  };
+
+  useEffect(() => () => clearTimeout(timerRef.current), []);
 
   return (
     <section
+      id="menu"
       className="relative py-32 px-4 overflow-hidden"
       style={{ background: "var(--bg)" }}
     >
@@ -155,7 +175,7 @@ export default function DrinkMenu() {
             <ScrollReveal key={drink.id} delay={i * 0.08} direction="up">
               <motion.div
                 layoutId={`drink-card-${drink.id}`}
-                onClick={() => setSelected(drink.id)}
+                onClick={() => handleSelect(drink.id)}
                 className="relative group cursor-pointer overflow-hidden"
                 whileHover={{ scale: 1.02 }}
                 transition={{ type: "spring", stiffness: 300, damping: 20 }}
@@ -332,14 +352,15 @@ export default function DrinkMenu() {
                   {/* CTA */}
                   <div className="flex gap-3">
                     <button
-                      className="flex-1 font-orbitron text-sm tracking-widest py-3"
+                      className="flex-1 font-orbitron text-sm tracking-widest py-3 transition-all duration-300"
                       style={{
-                        background: selectedDrink.color,
+                        background: orderFeedback ? "#00ff41" : selectedDrink.color,
                         color: "#000",
                         fontWeight: 700,
                       }}
+                      onClick={handleOrder}
                     >
-                      ADD TO ORDER
+                      {orderFeedback ? "ORDER PLACED ✓" : "ADD TO ORDER"}
                     </button>
                     <button
                       className="px-6 font-orbitron text-xs border"

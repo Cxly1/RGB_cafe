@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import ScrollReveal from "./ScrollReveal";
+import { scrollTo } from "@/lib/scroll";
 
 const GAMES = [
   { name: "CS2", genre: "FPS · TACTICAL", color: "#ff8c00", stations: 16, status: "LIVE" },
@@ -135,6 +136,7 @@ export default function GamingZone() {
 
   return (
     <section
+      id="gaming"
       className="relative py-32 overflow-hidden scanlines"
       style={{ background: "var(--surface)" }}
     >
@@ -169,7 +171,7 @@ export default function GamingZone() {
               >
                 READY TO
               </h2>
-              <div className="relative overflow-hidden h-[1.2em] flex items-center">
+              <div className="relative h-[1.2em] flex items-center">
                 <motion.span
                   key={rollingIndex}
                   className="font-orbitron text-4xl md:text-6xl font-black block"
@@ -326,6 +328,7 @@ export default function GamingZone() {
               }}
               whileHover={{ scale: 1.04 }}
               whileTap={{ scale: 0.98 }}
+              onClick={() => scrollTo("footer")}
             >
               <span className="relative z-10">BOOK A STATION</span>
               <motion.span

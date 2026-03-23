@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import ScrollReveal from "./ScrollReveal";
+import { scrollTo } from "@/lib/scroll";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -123,6 +124,7 @@ export default function Scroll3D() {
 
   return (
     <section
+      id="featured"
       ref={sectionRef}
       className="relative py-32 overflow-hidden cyber-grid-pink"
       style={{ background: "var(--surface)" }}
@@ -288,6 +290,7 @@ export default function Scroll3D() {
               e.currentTarget.style.background = "rgba(0,255,255,0.02)";
               e.currentTarget.style.borderColor = "rgba(0,255,255,0.2)";
             }}
+            onClick={() => scrollTo("menu")}
           >
             <span
               className="font-orbitron text-4xl font-black mb-2"
